@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-eurostat-observations"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Eurostat JSON-stat observations subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-eurostat-observations"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "eurostat.observation/list",
+  "eurostat.observation/get",
+  "eurostat.observation/schema",
+  "health/check",
+]
+subject_kinds = ["eurostat.observation"]
+
+[[env]]
+key = "EUROSTAT_API_URL"
+description = "Optional Eurostat Statistics API data base URL. Defaults to https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data."
+required = false
+
+[[env]]
+key = "EUROSTAT_DATASET"
+description = "Eurostat dataset code. Defaults to demo_pjan."
+required = false
+
+[[env]]
+key = "EUROSTAT_FILTERS"
+description = "URL query filters for the dataset. Defaults to freq=A&unit=NR&age=TOTAL&sex=T&geo=DE&sinceTimePeriod=2020."
+required = false
+
+[[env]]
+key = "EUROSTAT_LANG"
+description = "Response language. Defaults to en."
+required = false
+
+[[env]]
+key = "EUROSTAT_QUERY"
+description = "Optional local text query over dataset, dimension, value, and status metadata."
+required = false
+
+[[env]]
+key = "EUROSTAT_STATUS"
+description = "Optional local status flag filter such as reported or b."
+required = false
+
+[[env]]
+key = "EUROSTAT_LIMIT"
+description = "Optional list page size from 1 to 10000. Defaults to 100."
+required = false
